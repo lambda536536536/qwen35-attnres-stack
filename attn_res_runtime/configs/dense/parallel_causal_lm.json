@@ -1,0 +1,5 @@
+{
+  "architectures": ["Qwen3_5AttnResForCausalLM"],
+  "attn_res_n_blocks": 4
+}
+

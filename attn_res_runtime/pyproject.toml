@@ -1,0 +1,25 @@
+[project]
+name = "qwen3-5-attn-res"
+version = "0.1.0"
+description = "Qwen3.5 Attention Residuals integrations for Transformers, vLLM, and SGLang"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+transformers = [
+    "transformers",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

@@ -1,0 +1,8 @@
+{
+  "architectures": ["Qwen3_5MoeAttnResNestedForConditionalGeneration"],
+  "model_type": "qwen3_5_moe",
+  "text_config": {
+    "attn_res_n_blocks": 4
+  }
+}
+

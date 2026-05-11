@@ -1,0 +1,6 @@
+{
+  "architectures": ["Qwen3_5MoeAttnResForCausalLM"],
+  "model_type": "qwen3_5_moe_text",
+  "attn_res_n_blocks": 4
+}
+

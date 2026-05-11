@@ -1,0 +1,9 @@
+*** site-packages/peft/peft_model.py.orig
+--- site-packages/peft/peft_model.py
+@@
+-from transformers import Cache, DynamicCache, EncoderDecoderCache, HybridCache, PreTrainedModel
++from transformers import Cache, DynamicCache, EncoderDecoderCache, PreTrainedModel
++try:
++    from transformers import HybridCache
++except ImportError:
++    HybridCache = DynamicCache
