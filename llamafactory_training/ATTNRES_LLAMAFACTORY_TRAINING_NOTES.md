@@ -12,6 +12,20 @@
 
 本次只覆盖训练，不覆盖推理。
 
+最新自我认知训练、AttnRes 使用验证、推理部署验证和 block sweep 实验
+已整理到本目录的 `reports/` 下：
+
+- `reports/qwen3_5_attnres_self_cognition_training_report.md`
+- `reports/qwen3_5_attnres_inference_deployment_report.md`
+- `reports/qwen3_5_attnres_usage_validation_report.md`
+- `reports/qwen3_5_attnres_block_sweep_report.md`
+
+本目录的 `scripts/` 下包含复现实验脚本：
+
+- `prepare_attnres_block_sweep.py`
+- `run_attnres_block_sweep.sh`
+- `evaluate_attnres_block_sweep.py`
+
 ## 目录布局
 
 - LLaMA-Factory 副本：`/data/ly/codex/LLaMA-Factory-attnres`

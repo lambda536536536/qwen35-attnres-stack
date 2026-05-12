@@ -1,0 +1,1269 @@
+{
+  "model_path": "/data/ly/codex/LLaMA-Factory-attnres/saves/qwen3_5-attn-res-2b/merged/self_cognition_attnres_pseudo_query_fixed",
+  "weight_inspection": {
+    "architecture": [
+      "Qwen3_5AttnResNestedForConditionalGeneration"
+    ],
+    "model_type": "qwen3_5",
+    "text_model_type": "qwen3_5_text",
+    "num_hidden_layers": 24,
+    "attn_res_n_blocks": 4,
+    "block_size": 6,
+    "total_safetensor_keys": 641,
+    "pseudo_query_key_count": 24,
+    "nonzero_pseudo_query_count": 17,
+    "nonzero_layers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "zero_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pseudo_query": [
+      {
+        "key": "model.language_model.layers.0.attn_res.pseudo_query",
+        "layer": 0,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.1.attn_res.pseudo_query",
+        "layer": 1,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.10.attn_res.pseudo_query",
+        "layer": 10,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.035607799887657166,
+        "max_abs": 0.0027923583984375,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.11.attn_res.pseudo_query",
+        "layer": 11,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.032185107469558716,
+        "max_abs": 0.0023651123046875,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.12.attn_res.pseudo_query",
+        "layer": 12,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.03776265308260918,
+        "max_abs": 0.00274658203125,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.13.attn_res.pseudo_query",
+        "layer": 13,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.03811942785978317,
+        "max_abs": 0.0027923583984375,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.14.attn_res.pseudo_query",
+        "layer": 14,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.036560554057359695,
+        "max_abs": 0.0025177001953125,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.15.attn_res.pseudo_query",
+        "layer": 15,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.03762456029653549,
+        "max_abs": 0.0027618408203125,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.16.attn_res.pseudo_query",
+        "layer": 16,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.041522495448589325,
+        "max_abs": 0.003082275390625,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.17.attn_res.pseudo_query",
+        "layer": 17,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.043320585042238235,
+        "max_abs": 0.0028533935546875,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.18.attn_res.pseudo_query",
+        "layer": 18,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.04381115734577179,
+        "max_abs": 0.0031280517578125,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.19.attn_res.pseudo_query",
+        "layer": 19,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.041922442615032196,
+        "max_abs": 0.0031280517578125,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.2.attn_res.pseudo_query",
+        "layer": 2,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.20.attn_res.pseudo_query",
+        "layer": 20,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0412723533809185,
+        "max_abs": 0.003326416015625,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.21.attn_res.pseudo_query",
+        "layer": 21,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.04079713672399521,
+        "max_abs": 0.002838134765625,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.22.attn_res.pseudo_query",
+        "layer": 22,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.042094599455595016,
+        "max_abs": 0.00335693359375,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.23.attn_res.pseudo_query",
+        "layer": 23,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0362086184322834,
+        "max_abs": 0.00286865234375,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.3.attn_res.pseudo_query",
+        "layer": 3,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.4.attn_res.pseudo_query",
+        "layer": 4,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.5.attn_res.pseudo_query",
+        "layer": 5,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.6.attn_res.pseudo_query",
+        "layer": 6,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.0,
+        "max_abs": 0.0,
+        "nonzero": false
+      },
+      {
+        "key": "model.language_model.layers.7.attn_res.pseudo_query",
+        "layer": 7,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.032713741064071655,
+        "max_abs": 0.0022430419921875,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.8.attn_res.pseudo_query",
+        "layer": 8,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.03441924601793289,
+        "max_abs": 0.0030975341796875,
+        "nonzero": true
+      },
+      {
+        "key": "model.language_model.layers.9.attn_res.pseudo_query",
+        "layer": 9,
+        "shape": [
+          2048
+        ],
+        "l2_norm": 0.032523177564144135,
+        "max_abs": 0.002777099609375,
+        "nonzero": true
+      }
+    ]
+  },
+  "runtime_and_ablation": {
+    "prompt": "<|im_start|>user\n你是谁？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "input_token_count": 14,
+    "operator_count_in_model": 24,
+    "pseudo_query_param_count_in_model": 24,
+    "normal_runtime": {
+      "total_calls": 23,
+      "calls_by_n_src": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 5
+      },
+      "unique_modules_called": 23,
+      "modules": {
+        "model.language_model.layers.1.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.2.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.3.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.4.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.5.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.6.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.7.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.8.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.9.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.10.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.11.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.12.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.13.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.14.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.15.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.16.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.17.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.18.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.19.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.20.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.21.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.22.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.23.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        }
+      },
+      "first_calls": [
+        {
+          "name": "model.language_model.layers.1.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.2.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.3.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.4.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.5.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.6.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.7.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.8.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.9.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.10.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        }
+      ]
+    },
+    "zero_pseudo_runtime": {
+      "total_calls": 23,
+      "calls_by_n_src": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 5
+      },
+      "unique_modules_called": 23,
+      "modules": {
+        "model.language_model.layers.1.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.2.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.3.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.4.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.5.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.6.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            1
+          ],
+          "shapes": [
+            [
+              1,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.7.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.8.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.9.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.10.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.11.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.12.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            2
+          ],
+          "shapes": [
+            [
+              2,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.13.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.14.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.15.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.16.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.17.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.18.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            3
+          ],
+          "shapes": [
+            [
+              3,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.19.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.20.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.21.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.22.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        },
+        "model.language_model.layers.23.attn_res": {
+          "call_count": 1,
+          "n_src_values": [
+            4
+          ],
+          "shapes": [
+            [
+              4,
+              1,
+              14,
+              2048
+            ]
+          ]
+        }
+      },
+      "first_calls": [
+        {
+          "name": "model.language_model.layers.1.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.2.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.3.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.4.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.5.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.6.attn_res",
+          "shape": [
+            1,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 1,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.7.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.8.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.9.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        },
+        {
+          "name": "model.language_model.layers.10.attn_res",
+          "shape": [
+            2,
+            1,
+            14,
+            2048
+          ],
+          "n_src": 2,
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0"
+        }
+      ]
+    },
+    "ablation": {
+      "full_logits_max_abs_diff": 6.359375,
+      "full_logits_mean_abs_diff": 0.4221320152282715,
+      "final_token_max_abs_diff": 1.7578125,
+      "final_token_mean_abs_diff": 0.2680351734161377,
+      "final_token_l2_diff": 169.1172332763672,
+      "normal_top1_token_id": 109266,
+      "zero_pseudo_top1_token_id": 109266,
+      "normal_next_token": "你好",
+      "zero_pseudo_next_token": "你好",
+      "normal_top5": [
+        {
+          "token_id": 109266,
+          "token": "你好",
+          "logit": 20.25
+        },
+        {
+          "token_id": 103724,
+          "token": "我是",
+          "logit": 19.5
+        },
+        {
+          "token_id": 109430,
+          "token": "您好",
+          "logit": 19.125
+        },
+        {
+          "token_id": 124483,
+          "token": "我是一个",
+          "logit": 17.25
+        },
+        {
+          "token_id": 95815,
+          "token": "我",
+          "logit": 16.25
+        }
+      ],
+      "zero_pseudo_top5": [
+        {
+          "token_id": 109266,
+          "token": "你好",
+          "logit": 20.5
+        },
+        {
+          "token_id": 103724,
+          "token": "我是",
+          "logit": 20.0
+        },
+        {
+          "token_id": 109430,
+          "token": "您好",
+          "logit": 19.125
+        },
+        {
+          "token_id": 124483,
+          "token": "我是一个",
+          "logit": 17.375
+        },
+        {
+          "token_id": 95815,
+          "token": "我",
+          "logit": 16.75
+        }
+      ]
+    }
+  }
+}

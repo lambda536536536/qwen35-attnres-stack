@@ -165,6 +165,16 @@ SGLANG_DISABLE_CUDNN_CHECK=1 \
   --prompt Hello
 ```
 
+For SGLang generation debugging, add `--sampling-backend pytorch` to rule out
+FlashInfer sampling when checking whether a failure comes from model forward or
+sampling.
+
+To prove the SGLang worker process is executing AttnRes, set
+`QWEN35_ATTNRES_PROBE_JSONL=/tmp/qwen3_5_attnres_sglang_calls.jsonl` before
+creating the engine. The shared operator appends one JSONL record per
+`AttnResOperator.forward` call when this variable is set; the probe is disabled
+by default and must not be enabled for throughput measurements.
+
 Validated result:
 
 ```text

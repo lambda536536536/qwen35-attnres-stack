@@ -1,0 +1,18 @@
+### model
+model_name_or_path: /data/cyx/weights/Qwen3.5-2B-AttnRes
+adapter_name_or_path: /data/ly/codex/LLaMA-Factory-attnres/saves/qwen3_5-attn-res-2b/lora/self_cognition_attnres_pseudo_query
+trust_remote_code: true
+
+### method
+stage: sft
+finetuning_type: lora
+
+### dataset
+template: qwen3
+cutoff_len: 1024
+
+### export
+export_dir: /data/ly/codex/LLaMA-Factory-attnres/saves/qwen3_5-attn-res-2b/merged/self_cognition_attnres_pseudo_query_fixed
+export_size: 5
+export_device: auto
+infer_dtype: bfloat16

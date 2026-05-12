@@ -1,0 +1,28 @@
+{
+  "variants": [
+    {
+      "attn_res_n_blocks": 1,
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/attnres_block_sweep/base_models/nblocks_1",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/attnres_block_sweep/kunlun_self_cognition_attnres_nblocks_1.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-2b/block_sweep/lora/nblocks_1"
+    },
+    {
+      "attn_res_n_blocks": 8,
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/attnres_block_sweep/base_models/nblocks_8",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/attnres_block_sweep/kunlun_self_cognition_attnres_nblocks_8.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-2b/block_sweep/lora/nblocks_8"
+    },
+    {
+      "attn_res_n_blocks": 12,
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/attnres_block_sweep/base_models/nblocks_12",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/attnres_block_sweep/kunlun_self_cognition_attnres_nblocks_12.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-2b/block_sweep/lora/nblocks_12"
+    },
+    {
+      "attn_res_n_blocks": 24,
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/attnres_block_sweep/base_models/nblocks_24",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/attnres_block_sweep/kunlun_self_cognition_attnres_nblocks_24.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-2b/block_sweep/lora/nblocks_24"
+    }
+  ]
+}

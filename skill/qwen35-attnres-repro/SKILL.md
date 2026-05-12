@@ -14,11 +14,13 @@ Read these files first:
 
 - `/data/ly/codex/qwen35-attnres-stack/README.md`
 - `/data/ly/codex/qwen35-attnres-stack/llamafactory_training/ATTNRES_LLAMAFACTORY_TRAINING_NOTES.md`
+- `/data/ly/codex/qwen35-attnres-stack/llamafactory_training/ENVIRONMENT.md`
 
 Then choose the relevant area:
 
 - `attn_res_runtime/` for `transformers`, `vllm`, `sglang`
 - `llamafactory_training/` for LLaMA-Factory training-path work
+- `llamafactory_training/reports/` for the latest local validation results
 
 ## Runtime Work
 
@@ -32,12 +34,25 @@ Important entry points:
 - `vllm/registration.py`
 - `sglang/registration.py`
 
+SGLang nested AttnRes has a known fragile point: captured layer-pre states must
+be cloned before calling SGLang base layers, because fused add-rmsnorm can
+mutate residual tensors in-place. If SGLang output becomes garbled, inspect
+`src/qwen3_5_attn_res/sglang/qwen3_5_attn_res.py` around `_last_state_before`
+and verify the clone-based fix is present.
+
 Validation helpers:
 
 - `scripts/check_env.py`
 - `scripts/run_transformers_smoke.py`
 - `scripts/run_vllm_smoke.py`
 - `scripts/run_sglang_smoke.py`
+- `scripts/validate_attnres_usage.py`
+- `scripts/validate_sglang_attnres_runtime.py`
+
+To prove SGLang executes AttnRes inside the worker process, set
+`QWEN35_ATTNRES_PROBE_JSONL=/tmp/qwen3_5_attnres_sglang_calls.jsonl` before
+creating the engine or use `scripts/validate_sglang_attnres_runtime.py`. This
+probe is disabled by default and should not be used for throughput benchmarks.
 
 Tests:
 
@@ -75,6 +90,34 @@ The core integration files are:
 Training config and demo data are included under `overlay/examples` and
 `overlay/data`.
 
+For the self-cognition training path, use:
+
+- `overlay/examples/train_lora/kunlun_self_cognition_attnres_pseudo_query.yaml`
+- `overlay/examples/export_model/qwen3_5_attnres_self_cognition_pseudo_query.yaml`
+
+This path uses `additional_target: attn_res` so PEFT saves the AttnRes module
+and its bare `pseudo_query` parameter. Do not expect `pseudo_query` to appear as
+a normal LoRA target; it is an `nn.Parameter`, not a linear module.
+
+For block-count experiments, use:
+
+- `scripts/prepare_attnres_block_sweep.py`
+- `scripts/run_attnres_block_sweep.sh`
+- `scripts/evaluate_attnres_block_sweep.py`
+- `overlay/examples/train_lora/attnres_block_sweep/`
+
+The validated block sweep only counts `attn_res_n_blocks = 1, 8, 12, 24`.
+`attn_res_n_blocks` is stored in the model `config.json` /
+`text_config.attn_res_n_blocks`; it is not a standard LLaMA-Factory YAML
+hyperparameter.
+
+Latest reports:
+
+- `llamafactory_training/reports/qwen3_5_attnres_self_cognition_training_report.md`
+- `llamafactory_training/reports/qwen3_5_attnres_inference_deployment_report.md`
+- `llamafactory_training/reports/qwen3_5_attnres_usage_validation_report.md`
+- `llamafactory_training/reports/qwen3_5_attnres_block_sweep_report.md`
+
 ## Environment Constraints
 
 - Keep runtime envs and source trees separate.
@@ -82,6 +125,11 @@ Training config and demo data are included under `overlay/examples` and
 - If `peft` expects `HybridCache` but the installed `transformers` does not
   provide it, inspect:
   `/data/ly/codex/qwen35-attnres-stack/llamafactory_training/patches/peft_hybridcache_compat.patch`
+- The local training venv used `transformers==5.5.0`, so successful
+  LLaMA-Factory commands set `DISABLE_VERSION_CHECK=1`.
+- Do not commit model weights, LoRA checkpoints, datasets, virtualenvs, or API
+  tokens. Reports may reference local artifact paths but should not contain
+  secrets.
 
 ## Expected Local Paths From The Original Validation
 
@@ -89,6 +137,10 @@ Training config and demo data are included under `overlay/examples` and
 - LLaMA-Factory copy: `/data/ly/codex/LLaMA-Factory-attnres`
 - venv: `/data/ly/codex/venvs/llamafactory-attnres`
 - model checkpoint: `/data/cyx/weights/Qwen3.5-2B-AttnRes`
+- self-cognition dataset:
+  `/data/cyx/dataset/self-cognition/questions2_merged_random_system.jsonl`
+- final merged model from local validation:
+  `/data/ly/codex/LLaMA-Factory-attnres/saves/qwen3_5-attn-res-2b/merged/self_cognition_attnres_pseudo_query_fixed`
 
 Treat these as defaults, not requirements. Update commands and YAMLs if the
 target environment uses different paths.

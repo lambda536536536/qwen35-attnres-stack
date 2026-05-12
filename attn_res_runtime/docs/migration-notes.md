@@ -92,6 +92,10 @@ Implemented package patch behavior:
 
 Compatibility fixes made during validation:
 
+- CausalLM wrappers normalize root ConditionalGeneration configs to
+  `text_config` before constructing SGLang text layers;
+- ConditionalGeneration loaders remap `model.language_model.visual.*` weights
+  to SGLang's expected `visual.*` names;
 - nested factory accepts `prefix`;
 - nested decoder layer constructors match the SGLang 0.5.9 base signatures;
 - layer range lookup supports both `start_layer/end_layer` and
@@ -100,6 +104,11 @@ Compatibility fixes made during validation:
   convention;
 - nested source branch distinguishes attention layers by class instead of
   checking for a `self_attn` attribute.
+- nested forward feeds the full residual stream into each layer with
+  `residual=None`, matching the vLLM AttnRes path;
+- nested decoder layers clone `_last_state_before` before calling SGLang base
+  layers, because fused add-rmsnorm can mutate residual tensors in-place and
+  otherwise corrupt AttnRes delta computation.
 
 Runtime validated:
 

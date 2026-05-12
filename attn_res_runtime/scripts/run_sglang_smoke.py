@@ -28,6 +28,7 @@ def main() -> int:
     parser.add_argument("--max-new-tokens", type=int, default=8)
     parser.add_argument("--prompt", default="Hello")
     parser.add_argument("--dtype", default="bfloat16")
+    parser.add_argument("--sampling-backend")
     parser.add_argument("--print-command-only", action="store_true")
     parser.add_argument(
         "--disable-cuda-graph",
@@ -79,6 +80,7 @@ def main() -> int:
         tp_size=args.tp,
         dtype=args.dtype,
         quantization=args.quantization,
+        sampling_backend=args.sampling_backend,
         mem_fraction_static=args.mem_fraction_static,
         context_length=args.context_length,
         disable_cuda_graph=args.disable_cuda_graph,

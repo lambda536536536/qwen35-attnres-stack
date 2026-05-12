@@ -15,6 +15,9 @@ manual long-lived changes inside `.venv/site-packages`.
   equivalence tests.
 - vLLM Dense and MoE adapters are implemented and patched into `.venv-vllm`.
 - SGLang Dense and MoE adapters are implemented and patched into `.venv-sglang`.
+- SGLang nested AttnRes includes the fused add-rmsnorm safety fix: captured
+  layer-pre states are cloned before SGLang can mutate residual tensors
+  in-place.
 - Runtime GPU smoke tests passed for:
   - vLLM Dense Nested ConditionalGeneration.
   - vLLM MoE FP8 ConditionalGeneration.
@@ -206,6 +209,9 @@ SGLANG_DISABLE_CUDNN_CHECK=1 \
   --max-new-tokens 8 \
   --prompt Hello
 ```
+
+Use `--sampling-backend pytorch` when debugging SGLang generation to separate
+model-forward issues from FlashInfer sampling behavior.
 
 Run SGLang MoE FP8 smoke:
 

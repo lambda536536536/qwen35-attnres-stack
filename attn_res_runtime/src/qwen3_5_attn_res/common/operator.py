@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import os
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -30,6 +33,29 @@ class AttnResOperator(nn.Module):
         self.eps = eps
         self.pseudo_query = nn.Parameter(torch.zeros(hidden_size))
 
+    def _write_probe_record(self, sources: torch.Tensor) -> None:
+        trace_path = os.environ.get("QWEN35_ATTNRES_PROBE_JSONL")
+        if not trace_path:
+            return
+
+        record = {
+            "pid": os.getpid(),
+            "module": getattr(self, "_probe_name", None),
+            "shape": list(sources.shape),
+            "n_src": int(sources.shape[0]),
+            "dtype": str(sources.dtype),
+            "device": str(sources.device),
+        }
+        try:
+            parent = os.path.dirname(trace_path)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            with open(trace_path, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError:
+            # Probe logging must never affect training or inference behavior.
+            return
+
     def _key_norm(self, x: torch.Tensor) -> torch.Tensor:
         rms = torch.rsqrt(x.float().pow(2).mean(dim=-1, keepdim=True) + self.eps)
         return (x.float() * rms).to(x.dtype)
@@ -56,10 +82,10 @@ class AttnResOperator(nn.Module):
                 f"got {sources.shape[-1]}"
             )
 
+        self._write_probe_record(sources)
         n_src = sources.shape[0]
         keys = self._key_norm(sources)
         query = self.pseudo_query.to(device=sources.device, dtype=sources.dtype)
         logits = torch.einsum("d, n ... d -> n ...", query, keys)
         weights = F.softmax(logits, dim=0) * n_src
         return torch.einsum("n ..., n ... d -> ... d", weights, sources)
-

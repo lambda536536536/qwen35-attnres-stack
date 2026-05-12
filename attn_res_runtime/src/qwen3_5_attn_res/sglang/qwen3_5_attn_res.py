@@ -35,6 +35,17 @@ from qwen3_5_attn_res.common import AttnResOperator, resolve_block_config
 logger = logging.getLogger(__name__)
 
 
+def _as_text_config(config):
+    return getattr(config, "text_config", config)
+
+
+def _remap_conditional_generation_weights(weights):
+    for name, tensor in weights:
+        if name.startswith("model.language_model.visual."):
+            name = "visual." + name[len("model.language_model.visual.") :]
+        yield name, tensor
+
+
 class _ParallelAttnResMixin:
     def _init_attn_res(self, config: Qwen3_5TextConfig) -> None:
         block_config = resolve_block_config(config)
@@ -160,6 +171,7 @@ class Qwen3_5AttnResForCausalLM(_ParallelAttnResMixin, SGL_Qwen3_5ForCausalLM):
         quant_config=None,
         prefix: str = "",
     ) -> None:
+        config = _as_text_config(config)
         super().__init__(config, quant_config, prefix)
         self._init_attn_res(config)
 
@@ -175,6 +187,7 @@ class Qwen3_5MoeAttnResForCausalLM(
         quant_config=None,
         prefix: str = "",
     ) -> None:
+        config = _as_text_config(config)
         super().__init__(config, quant_config, prefix)
         self._init_attn_res(config)
 
@@ -196,7 +209,7 @@ class Qwen3_5AttnResForConditionalGeneration(SGL_Qwen3_5ForConditionalGeneration
         )
 
     def load_weights(self, weights):
-        loaded = super().load_weights(weights)
+        loaded = super().load_weights(_remap_conditional_generation_weights(weights))
         for name, _ in self.named_parameters():
             if "attn_res_ops" in name and "pseudo_query" in name:
                 loaded.add(name)
@@ -222,7 +235,7 @@ class Qwen3_5MoeAttnResForConditionalGeneration(
         )
 
     def load_weights(self, weights):
-        loaded = super().load_weights(weights)
+        loaded = super().load_weights(_remap_conditional_generation_weights(weights))
         for name, _ in self.named_parameters():
             if "attn_res_ops" in name and "pseudo_query" in name:
                 loaded.add(name)
@@ -262,7 +275,7 @@ class Qwen3_5AttnResNestedAttentionDecoderLayer(
     ):
         if embed is not None and sources is not None:
             h_l = embed + self.attn_res(sources)
-            self._last_state_before = h_l
+            self._last_state_before = h_l.clone()
             return super().forward(
                 positions=positions,
                 hidden_states=h_l,
@@ -271,9 +284,10 @@ class Qwen3_5AttnResNestedAttentionDecoderLayer(
                 **kwargs,
             )
 
-        self._last_state_before = (
+        state_before = (
             hidden_states if residual is None else hidden_states + residual
         )
+        self._last_state_before = state_before.clone()
         return super().forward(
             positions=positions,
             hidden_states=hidden_states,
@@ -311,7 +325,7 @@ class Qwen3_5AttnResNestedLinearDecoderLayer(
     ):
         if embed is not None and sources is not None:
             h_l = embed + self.attn_res(sources)
-            self._last_state_before = h_l
+            self._last_state_before = h_l.clone()
             return super().forward(
                 hidden_states=h_l,
                 forward_batch=forward_batch,
@@ -319,9 +333,10 @@ class Qwen3_5AttnResNestedLinearDecoderLayer(
                 **kwargs,
             )
 
-        self._last_state_before = (
+        state_before = (
             hidden_states if residual is None else hidden_states + residual
         )
+        self._last_state_before = state_before.clone()
         return super().forward(
             hidden_states=hidden_states,
             forward_batch=forward_batch,
@@ -398,6 +413,9 @@ class _NestedAttnResMixin:
         )
         for layer_idx in range(start_layer, end_layer):
             layer = self.layers[layer_idx]
+            state_before = (
+                hidden_states + residual if residual is not None else hidden_states
+            )
             source_list = list(blocks)
             if partial_block is not None:
                 source_list.append(partial_block)
@@ -405,8 +423,8 @@ class _NestedAttnResMixin:
             if len(source_list) == 0:
                 hidden_states, residual = layer(
                     positions=positions,
-                    hidden_states=hidden_states,
-                    residual=residual,
+                    hidden_states=state_before,
+                    residual=None,
                     forward_batch=forward_batch,
                 )
             else:
@@ -414,7 +432,7 @@ class _NestedAttnResMixin:
                 if isinstance(layer, Qwen3_5AttnResNestedAttentionDecoderLayer):
                     hidden_states, residual = layer(
                         positions=positions,
-                        hidden_states=hidden_states,
+                        hidden_states=state_before,
                         residual=None,
                         forward_batch=forward_batch,
                         embed=embed,
@@ -422,7 +440,7 @@ class _NestedAttnResMixin:
                     )
                 else:
                     hidden_states, residual = layer(
-                        hidden_states=hidden_states,
+                        hidden_states=state_before,
                         residual=None,
                         forward_batch=forward_batch,
                         embed=embed,
@@ -438,7 +456,9 @@ class _NestedAttnResMixin:
             if getattr(layer, "_is_layer_to_capture", False):
                 aux_hidden_states.append(state_before)
 
-            state_after = hidden_states + residual
+            state_after = (
+                hidden_states + residual if residual is not None else hidden_states
+            )
             delta = state_after - state_before
             partial_block = delta if partial_block is None else partial_block + delta
 
@@ -486,6 +506,7 @@ class Qwen3_5AttnResNestedForCausalLM(_NestedAttnResMixin, SGL_Qwen3_5ForCausalL
         quant_config=None,
         prefix: str = "",
     ) -> None:
+        config = _as_text_config(config)
         super().__init__(config, quant_config, prefix)
         self._replace_with_nested_layers(config, quant_config, prefix)
 
@@ -501,6 +522,7 @@ class Qwen3_5MoeAttnResNestedForCausalLM(
         quant_config=None,
         prefix: str = "",
     ) -> None:
+        config = _as_text_config(config)
         super().__init__(config, quant_config, prefix)
         self._replace_with_nested_layers(config, quant_config, prefix)
 
@@ -524,7 +546,7 @@ class Qwen3_5AttnResNestedForConditionalGeneration(
         )
 
     def load_weights(self, weights):
-        loaded = super().load_weights(weights)
+        loaded = super().load_weights(_remap_conditional_generation_weights(weights))
         for name, _ in self.named_parameters():
             if ".attn_res." in name and "pseudo_query" in name:
                 loaded.add(name)
@@ -550,7 +572,7 @@ class Qwen3_5MoeAttnResNestedForConditionalGeneration(
         )
 
     def load_weights(self, weights):
-        loaded = super().load_weights(weights)
+        loaded = super().load_weights(_remap_conditional_generation_weights(weights))
         for name, _ in self.named_parameters():
             if ".attn_res." in name and "pseudo_query" in name:
                 loaded.add(name)

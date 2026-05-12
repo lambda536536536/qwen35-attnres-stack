@@ -138,6 +138,10 @@ def load_model(
     add_valuehead: bool = False,
 ) -> "PreTrainedModel":
     r"""Load pretrained model."""
+    import sys
+    attn_res_path = "/data/ly/codex/qwen3_5-attn-res/src"
+    if attn_res_path not in sys.path:
+        sys.path.insert(0, attn_res_path)
     register_qwen3_5_attn_res()
     init_kwargs = _get_init_kwargs(model_args)
     config = load_config(model_args)

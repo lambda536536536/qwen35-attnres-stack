@@ -91,12 +91,19 @@ The validation venv uses `scripts/apply_sglang_patch.py` to:
 SGLang compatibility details validated against `sglang==0.5.9`:
 
 - ConditionalGeneration AttnRes classes resolve through `ModelRegistry`;
+- ConditionalGeneration weight loading remaps
+  `model.language_model.visual.*` to `visual.*` for SGLang's multimodal class
+  layout;
 - nested layer factories use the current `prefix` keyword;
 - nested decoder layer constructors match the current base signatures;
 - layer range lookup handles both `start_layer/end_layer` and
   `_start_layer/_end_layer`;
 - nested linear and attention layers follow their framework-specific forward
   signatures;
+- nested forward uses the full residual stream as each layer input, matching
+  the vLLM AttnRes semantics;
+- nested layers clone captured `state_before` values so SGLang fused
+  add-rmsnorm cannot mutate the tensors used for AttnRes delta computation;
 - Dense BF16 TP=1 and MoE FP8 TP=2 load/generate work on the local
   checkpoints.
 
@@ -123,6 +130,13 @@ The model forward still owns block bookkeeping, but aggregation happens inside
 the decoder layer after receiving `embed` and `sources`. Attention layers and
 linear-attention layers keep separate call conventions because the SGLang base
 classes expose different `forward` signatures.
+
+For SGLang specifically, the nested adapter must not keep `_last_state_before`
+as a direct reference to the tensor passed into the base layer. SGLang's CUDA
+fused `GemmaRMSNorm` path can update residual tensors in-place, so the adapter
+stores a cloned layer-pre state before calling the base layer. Without this,
+`delta = state_after - state_before` can use a mutated state and corrupt the
+AttnRes source blocks, which manifests as garbled generation.
 
 ## Config Strategy
 

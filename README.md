@@ -25,8 +25,12 @@ qwen35-attnres-stack/
 ├── llamafactory_training/
 │   ├── overlay/
 │   ├── patches/
+│   ├── scripts/
+│   ├── reports/
+│   ├── experiments/
 │   ├── apply_overlay.sh
 │   ├── ATTNRES_LLAMAFACTORY_TRAINING_NOTES.md
+│   ├── ENVIRONMENT.md
 │   └── requirements.txt
 └── skill/qwen35-attnres-repro/
     └── SKILL.md
@@ -44,6 +48,10 @@ This contains the AttnRes implementation and validation code relevant to:
 - deployment smoke scripts
 - static and integration tests
 
+The SGLang adapter includes the nested AttnRes fused add-rmsnorm fix: captured
+layer-pre states are cloned before SGLang can mutate residual tensors in-place.
+This prevents corrupted AttnRes delta blocks and garbled generation.
+
 Key files:
 
 - `src/qwen3_5_attn_res/transformers/registration.py`
@@ -52,6 +60,13 @@ Key files:
 - `scripts/run_transformers_smoke.py`
 - `scripts/run_vllm_smoke.py`
 - `scripts/run_sglang_smoke.py`
+- `scripts/validate_attnres_usage.py`
+- `scripts/validate_sglang_attnres_runtime.py`
+
+`AttnResOperator` also includes an opt-in runtime probe. Set
+`QWEN35_ATTNRES_PROBE_JSONL=/tmp/attnres_calls.jsonl` to log one record per
+operator forward call. The probe is disabled by default and should not be
+enabled for throughput benchmarks.
 
 ### `llamafactory_training/`
 
@@ -69,6 +84,9 @@ Included overlay files:
 - `src/llamafactory/train/sft/workflow.py`
 - `src/llamafactory/data/collator.py`
 - `examples/train_lora/qwen3_5_attn_res_lora_sft.yaml`
+- `examples/train_lora/kunlun_self_cognition_attnres_pseudo_query.yaml`
+- `examples/train_lora/attnres_block_sweep/*.yaml`
+- `examples/export_model/qwen3_5_attnres_self_cognition_pseudo_query.yaml`
 - `data/v1_sft_demo.yaml`
 - `data/identity.json`
 - `data/alpaca_en_demo.json`
@@ -77,6 +95,11 @@ Included overlay files:
 Supporting files:
 
 - `apply_overlay.sh`: copies the overlay into a target LLaMA-Factory tree
+- `scripts/prepare_attnres_block_sweep.py`: prepares per-block config variants
+- `scripts/run_attnres_block_sweep.sh`: runs the `1/8/12/24` block sweep
+- `scripts/evaluate_attnres_block_sweep.py`: summarizes metrics and ablations
+- `reports/`: latest training, inference, AttnRes usage, and block sweep reports
+- `ENVIRONMENT.md`: local venv package versions used for validation
 - `patches/peft_hybridcache_compat.patch`: environment-level compatibility fix
 - `ATTNRES_LLAMAFACTORY_TRAINING_NOTES.md`: run log and integration notes
 
@@ -128,3 +151,6 @@ Work from `attn_res_runtime/`.
 - This repository is a consolidation project, not a polished upstream release.
 - It intentionally keeps the LLaMA-Factory side as an overlay to avoid bundling
   an entire duplicate upstream project.
+- It does not include model weights, LoRA checkpoints, datasets, or virtual
+  environments. Reports may reference local artifact paths from the validation
+  machine.

@@ -1,0 +1,139 @@
+{
+  "model_path": "/data/ly/codex/LLaMA-Factory-attnres/saves/qwen3_5-attn-res-2b/merged/self_cognition_attnres_pseudo_query_fixed",
+  "prompt": "<|im_start|>user\n你是谁？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "generation_text": "你好！我是 **KunLunBaiZe**，由 **K",
+  "runtime": {
+    "total_calls": 391,
+    "calls_by_n_src": {
+      "1": 102,
+      "2": 102,
+      "3": 102,
+      "4": 85
+    },
+    "pids": [
+      4069483
+    ],
+    "first_calls": [
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          1,
+          14,
+          2048
+        ],
+        "n_src": 1,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          2,
+          14,
+          2048
+        ],
+        "n_src": 2,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          2,
+          14,
+          2048
+        ],
+        "n_src": 2,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          2,
+          14,
+          2048
+        ],
+        "n_src": 2,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      },
+      {
+        "pid": 4069483,
+        "module": null,
+        "shape": [
+          2,
+          14,
+          2048
+        ],
+        "n_src": 2,
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0"
+      }
+    ]
+  }
+}
