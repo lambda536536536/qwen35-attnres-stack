@@ -111,12 +111,28 @@ The validated block sweep only counts `attn_res_n_blocks = 1, 8, 12, 24`.
 `text_config.attn_res_n_blocks`; it is not a standard LLaMA-Factory YAML
 hyperparameter.
 
+For Qwen3.5 4B/9B nested text-only training, use:
+
+- `scripts/prepare_qwen35_4b9b_nested_text.py`
+- `scripts/run_qwen35_4b9b_nested_text_wandb.sh`
+- `scripts/evaluate_qwen35_4b9b_nested_text.py`
+- `scripts/compare_qwen35_4b9b_attnres_impact.py`
+- `overlay/examples/train_lora/qwen35_4b9b_nested_text/`
+- `experiments/qwen35_4b9b_nested_text/manifest.json`
+
+This path converts the source Qwen3.5 4B/9B multimodal checkpoints into
+text-only nested AttnRes base directories, then trains LoRA adapters directly.
+Do not commit the converted base models or adapter weights.
+
 Latest reports:
 
 - `llamafactory_training/reports/qwen3_5_attnres_self_cognition_training_report.md`
 - `llamafactory_training/reports/qwen3_5_attnres_inference_deployment_report.md`
 - `llamafactory_training/reports/qwen3_5_attnres_usage_validation_report.md`
 - `llamafactory_training/reports/qwen3_5_attnres_block_sweep_report.md`
+- `llamafactory_training/reports/qwen35_4b9b_attnres_nested_text_training_report.md`
+- `llamafactory_training/reports/qwen35_4b9b_attnres_impact_comparison.md`
+- `llamafactory_training/reports/qwen35_4b9b_attnres_中文训练与影响对比报告.md`
 
 ## Environment Constraints
 
@@ -137,6 +153,9 @@ Latest reports:
 - LLaMA-Factory copy: `/data/ly/codex/LLaMA-Factory-attnres`
 - venv: `/data/ly/codex/venvs/llamafactory-attnres`
 - model checkpoint: `/data/cyx/weights/Qwen3.5-2B-AttnRes`
+- Qwen3.5 4B/9B checkpoints:
+  `/data/ly/weights/Qwen/Qwen3___5-4B` and
+  `/data/ly/weights/Qwen/Qwen3___5-9B`
 - self-cognition dataset:
   `/data/cyx/dataset/self-cognition/questions2_merged_random_system.jsonl`
 - final merged model from local validation:

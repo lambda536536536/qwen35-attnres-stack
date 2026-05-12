@@ -19,12 +19,63 @@
 - `reports/qwen3_5_attnres_inference_deployment_report.md`
 - `reports/qwen3_5_attnres_usage_validation_report.md`
 - `reports/qwen3_5_attnres_block_sweep_report.md`
+- `reports/qwen35_4b9b_attnres_nested_text_training_report.md`
+- `reports/qwen35_4b9b_attnres_impact_comparison.md`
+- `reports/qwen35_4b9b_attnres_中文训练与影响对比报告.md`
 
 本目录的 `scripts/` 下包含复现实验脚本：
 
 - `prepare_attnres_block_sweep.py`
 - `run_attnres_block_sweep.sh`
 - `evaluate_attnres_block_sweep.py`
+- `prepare_qwen35_4b9b_nested_text.py`
+- `run_qwen35_4b9b_nested_text_wandb.sh`
+- `evaluate_qwen35_4b9b_nested_text.py`
+- `compare_qwen35_4b9b_attnres_impact.py`
+
+## 2026-05-12：Qwen3.5 4B/9B nested 纯文本训练
+
+本次新增了 Qwen3.5 4B 和 9B 的 nested 纯文本 AttnRes 训练链路。原始
+4B/9B 权重是 multimodal 外壳，语言模型权重在 `model.language_model.*`
+下，因此先转换为纯文本基座：
+
+- 4B：`experiments/qwen35_4b9b_nested_text/base_models/qwen3_5_4b_attnres_nested_text`
+- 9B：`experiments/qwen35_4b9b_nested_text/base_models/qwen3_5_9b_attnres_nested_text`
+
+这些转换后的基座和 LoRA adapter 不进入本仓库；仓库只保留复现脚本、YAML、
+manifest 和报告。
+
+训练配置：
+
+- 数据：`/data/cyx/dataset/self-cognition/questions2_merged_random_system.jsonl`
+- 模型类：`Qwen3_5AttnResNestedForCausalLM`
+- `attn_res_n_blocks=8`
+- SFT + LoRA rank 8
+- `additional_target: attn_res`
+- `val_size=0.1`
+- wandb 在线记录
+
+训练结果：
+
+| 模型 | train_loss | eval_loss | 输出 |
+|---|---:|---:|---|
+| 4B nested text | 1.3250 | 1.2400 | `saves/qwen3_5-attn-res-4b/lora/nested_text_self_cognition` |
+| 9B nested text | 1.2569 | 1.1630 | `saves/qwen3_5-attn-res-9b/lora/nested_text_self_cognition` |
+
+AttnRes 参数核查：
+
+- 4B/9B adapter 均保存 32 个 `attn_res.pseudo_query`。
+- 预期参与训练的 layer `5-31` 均为非零。
+- layer `0-4` 保持零符合 32 层、8 block 的调用结构：0 层无 source，
+  1-4 层只有单 source，`pseudo_query` 无有效梯度。
+
+影响对比：
+
+- 9B 总体效果最好，`eval_loss=1.1630`。
+- zero-pseudo-query 消融显示 4B 的 loss 变差 `0.011643`，9B 变差
+  `0.004924`。
+- 因此 4B 对 learned AttnRes reweighting 的相对依赖更强，但 9B 依靠更大
+  模型容量取得更低整体 loss。
 
 ## 目录布局
 

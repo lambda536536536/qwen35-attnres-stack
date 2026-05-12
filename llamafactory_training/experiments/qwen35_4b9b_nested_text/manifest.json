@@ -1,0 +1,55 @@
+{
+  "dataset": "/data/cyx/dataset/self-cognition/questions2_merged_random_system.jsonl",
+  "dataset_link": "/data/ly/codex/LLaMA-Factory-attnres/data/kunlun_self_cognition.jsonl",
+  "attn_res_n_blocks": 8,
+  "models": [
+    {
+      "size": "4b",
+      "source_model": "/data/ly/weights/Qwen/Qwen3___5-4B",
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/qwen35_4b9b_nested_text/base_models/qwen3_5_4b_attnres_nested_text",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/qwen35_4b9b_nested_text/qwen35_4b_attnres_nested_text_self_cognition.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-4b/lora/nested_text_self_cognition",
+      "run_name": "qwen35-attnres-nested-text-4b-self-cognition",
+      "attn_res_n_blocks": 8,
+      "num_hidden_layers": 32,
+      "hidden_size": 2560,
+      "num_attention_heads": 16,
+      "num_key_value_heads": 4,
+      "tie_word_embeddings": true,
+      "weight_conversion": {
+        "status": "skipped_existing",
+        "weight_count": 426,
+        "total_size": 8411510272,
+        "shards": [
+          "model.safetensors-00001-of-00002.safetensors",
+          "model.safetensors-00002-of-00002.safetensors"
+        ]
+      }
+    },
+    {
+      "size": "9b",
+      "source_model": "/data/ly/weights/Qwen/Qwen3___5-9B",
+      "model_dir": "/data/ly/codex/LLaMA-Factory-attnres/experiments/qwen35_4b9b_nested_text/base_models/qwen3_5_9b_attnres_nested_text",
+      "train_yaml": "/data/ly/codex/LLaMA-Factory-attnres/examples/train_lora/qwen35_4b9b_nested_text/qwen35_9b_attnres_nested_text_self_cognition.yaml",
+      "output_dir": "saves/qwen3_5-attn-res-9b/lora/nested_text_self_cognition",
+      "run_name": "qwen35-attnres-nested-text-9b-self-cognition",
+      "attn_res_n_blocks": 8,
+      "num_hidden_layers": 32,
+      "hidden_size": 4096,
+      "num_attention_heads": 16,
+      "num_key_value_heads": 4,
+      "tie_word_embeddings": false,
+      "weight_conversion": {
+        "status": "skipped_existing",
+        "weight_count": 427,
+        "total_size": 17907614208,
+        "shards": [
+          "model.safetensors-00001-of-00004.safetensors",
+          "model.safetensors-00002-of-00004.safetensors",
+          "model.safetensors-00003-of-00004.safetensors",
+          "model.safetensors-00004-of-00004.safetensors"
+        ]
+      }
+    }
+  ]
+}

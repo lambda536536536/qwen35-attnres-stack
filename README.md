@@ -5,7 +5,7 @@ This repository consolidates the code and reproduction material for:
 - Qwen3.5 + AttnRes runtime integration on `transformers`
 - Qwen3.5 + AttnRes runtime integration on `vllm`
 - Qwen3.5 + AttnRes runtime integration on `sglang`
-- LLaMA-Factory training-path integration for `Qwen3.5-2B-AttnRes`
+- LLaMA-Factory training-path integration for `Qwen3.5-2B/4B/9B-AttnRes`
 
 It was assembled from two local worktrees:
 
@@ -86,6 +86,7 @@ Included overlay files:
 - `examples/train_lora/qwen3_5_attn_res_lora_sft.yaml`
 - `examples/train_lora/kunlun_self_cognition_attnres_pseudo_query.yaml`
 - `examples/train_lora/attnres_block_sweep/*.yaml`
+- `examples/train_lora/qwen35_4b9b_nested_text/*.yaml`
 - `examples/export_model/qwen3_5_attnres_self_cognition_pseudo_query.yaml`
 - `data/v1_sft_demo.yaml`
 - `data/identity.json`
@@ -98,6 +99,15 @@ Supporting files:
 - `scripts/prepare_attnres_block_sweep.py`: prepares per-block config variants
 - `scripts/run_attnres_block_sweep.sh`: runs the `1/8/12/24` block sweep
 - `scripts/evaluate_attnres_block_sweep.py`: summarizes metrics and ablations
+- `scripts/prepare_qwen35_4b9b_nested_text.py`: converts Qwen3.5 4B/9B
+  multimodal checkpoints into nested text-only AttnRes base directories and
+  writes training YAMLs
+- `scripts/run_qwen35_4b9b_nested_text_wandb.sh`: runs the 4B/9B nested text
+  self-cognition training sequence with wandb enabled
+- `scripts/evaluate_qwen35_4b9b_nested_text.py`: summarizes 4B/9B training
+  metrics and compares them with prior 2B runs
+- `scripts/compare_qwen35_4b9b_attnres_impact.py`: runs the zero-pseudo-query
+  ablation used to compare AttnRes impact between 4B and 9B
 - `reports/`: latest training, inference, AttnRes usage, and block sweep reports
 - `ENVIRONMENT.md`: local venv package versions used for validation
 - `patches/peft_hybridcache_compat.patch`: environment-level compatibility fix
@@ -119,6 +129,10 @@ The original local runs used:
 - LLaMA-Factory copy: `/data/ly/codex/LLaMA-Factory-attnres`
 - training venv: `/data/ly/codex/venvs/llamafactory-attnres`
 - model checkpoint: `/data/cyx/weights/Qwen3.5-2B-AttnRes`
+- Qwen3.5 4B/9B source checkpoints: `/data/ly/weights/Qwen/Qwen3___5-4B`
+  and `/data/ly/weights/Qwen/Qwen3___5-9B`
+- self-cognition dataset:
+  `/data/cyx/dataset/self-cognition/questions2_merged_random_system.jsonl`
 
 If the target environment uses different paths, update the YAML or command
 arguments accordingly.
